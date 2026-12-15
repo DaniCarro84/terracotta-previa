@@ -1,0 +1,416 @@
+/*
+Theme Name: Laurent Child
+Theme URI: http://laurent.elated-themes.com
+Description: A child theme of Laurent Theme
+Author: Elated Themes
+Author URI: http://themeforest.net/user/elated-themes
+Version: 1.0.0
+Text Domain: laurent
+Template: laurent
+*/
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+/* Estilos para el Hero Grid y Menú Acordeón */
+
+/* 
+  Se generarán clases como show-category-desayunos, show-category-comidas, etc., en el body.
+  El template-hero-menu.php genera secciones con id="category-desayunos-section", etc.
+  Este CSS mostrará la sección activa. 
+  No necesitamos generar todas las combinaciones aquí, ya que la lógica de mostrar/ocultar
+  se basará en la clase del body que activa la sección específica.
+  La lógica de JavaScript del acordeón manejará el despliegue inicial si es necesario.
+*/
+
+/* Estilos para el título de la categoría y el botón de acordeón */
+.menu-category-title {
+    text-align: center;
+    font-size: 1.6em;
+    margin-top: 25px;
+    margin-bottom: 10px; 
+    transition: background-color 0.3s ease;
+} 
+
+.menu-category-description {
+    margin-bottom: 15px; 
+    font-size: 0.9em;
+    color: #a65945;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.menu-category-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* Contenido de la categoría (la grilla de platos) */
+.menu-category-content {
+    padding: 0; /* Quitamos el padding aquí, se manejará en las tarjetas */
+    border: none; /* Quitamos el borde aquí */
+    /* La clase .carta-grid-3-cols aplicará los estilos de grilla */
+}
+
+/* Grid para los platos */
+.carta-grid-3-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Responsivo */
+    gap: 20px; /* Espacio entre tarjetas */
+    padding: 10px 0; /* Un poco de padding vertical para la sección de la grilla */
+}
+
+/* Estilo de Tarjeta para cada plato (.carta-item) */
+.carta-item {
+    background-color: #fff;
+    border: 1px solid #e9e9e9;
+    border-radius: 8px;
+    overflow: hidden; /* Para que la imagen no se salga si tiene border-radius */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column; /* Para alinear contenido verticalmente */
+}
+
+.carta-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.carta-item .elementor-price-list-image,
+.carta-item .carta-video-container {
+    width: 100%;
+    height: 200px; /* Altura fija para la imagen/video */
+    overflow: hidden;
+}
+
+.carta-item .elementor-price-list-image img,
+.carta-item .carta-video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen/video cubra el área sin distorsionarse */
+    border-bottom: 1px solid #eee;
+}
+
+.carta-item .elementor-price-list-text {
+    padding: 15px;
+    flex-grow: 1; /* Para que el texto ocupe el espacio restante si las tarjetas tienen alturas variables */
+    display: flex;
+    flex-direction: column;
+}
+
+.carta-item .elementor-price-list-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.carta-item .elementor-price-list-title {
+    font-size: 1.05em;
+    font-weight: 600;
+    color: #444;
+    margin-right: 10px;
+}
+
+.carta-item .elementor-price-list-price {
+    font-size: 1.1em;
+    font-weight: 700; 
+    color: #d9534f; 
+    white-space: nowrap;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: #fdf2f2; 
+}
+
+.carta-item .elementor-price-list-separator {
+    display: none; 
+}
+
+.carta-item .elementor-price-list-description {
+    font-size: 0.9em;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 0; 
+    flex-grow: 1; 
+}
+
+/* Estilos para el video dentro de la carta */
+.carta-video-container video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0;       
+}
+
+/* Reset para el contenedor principal */
+.eltdf-content {
+    background: #000000;
+    margin: 0;
+    padding: 0;
+}
+
+.eltdf-content-inner {
+    height: 100%;
+}
+
+@media (max-width: 767px) {
+    .hero-grid-section.is-scrolled {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #111;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+  }
+/* Grid básico */
+.hero-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 80vh;
+    min-height: 600px;
+    width: 100%;
+}
+
+/* Items del grid */
+.hero-grid-item {
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Imágenes */
+.hero-grid-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s ease;
+}
+
+.hero-grid-item:hover .hero-grid-image {
+    transform: scale(1.05);
+}
+
+/* Overlay y título */
+.hero-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+}
+
+.hero-grid-title {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.hero-grid-hours {
+    display: block;
+    font-size: 16px;
+    font-weight: normal;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+.hero-grid-item.inactive {
+    pointer-events: none;
+}
+
+.hero-grid-item.inactive .hero-grid-overlay {
+    background: rgba(0,0,0,0.8);
+}
+
+.hero-grid-item.inactive .hero-grid-image {
+    filter: grayscale(100%);
+}
+
+.hero-grid-item.inactive .hero-grid-title {
+    opacity: 0.5;
+}
+
+
+.menu-category-content.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 30px 0 0;
+    width: 100%;
+}
+
+
+.menu-item {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    margin-bottom: 0;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+}
+
+.menu-item-media {
+    position: relative;
+    width: 100%;
+}
+
+.menu-item-image img {
+
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.menu-item-video video {
+    width: 100%;
+    object-fit: cover;
+}
+
+.gallery {
+    width: 100%;
+    height: 100%;
+    max-height: 360px;
+    display: flex;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    max-height: 360px;
+    object-fit: cover;
+}
+
+.menu-item-content {
+    padding: 1.5rem 0;
+}
+
+.menu-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.menu-item-title {
+    font-size: 1.25rem;
+    margin: 0;
+    flex: 1;
+    padding-right: 1rem;
+}
+
+.menu-item-price {
+    font-weight: bold;
+    color: #e44d26;
+    white-space: nowrap;
+}
+
+.menu-item-description p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    color: #a65945;
+    font-weight: 800;
+}
+/* Responsive */
+@media (max-width: 1024px) {
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+}
+.toggle-icon {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .hero-grid-section {
+        background-color: #000000;
+    }
+    .hero-grid {
+        display: flex;
+        gap: 20px;
+        width: calc(100% - 30px);
+        margin: 0 auto;
+        padding: 10px 0;
+        overflow-x: scroll;
+        align-items: center;
+        height: auto;
+        min-height: 5vh;
+    }
+    .hero-grid-image {display: none;}
+    .hero-grid-item {
+        margin: 0;
+        min-width: fit-content;
+        opacity: 1;
+        max-height: unset;
+    }
+    
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    .menu-category-content.menu-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-grid-item.active-category .hero-grid-title {
+        color: #e44d26;
+    }
+
+    .hero-grid-title {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        justify-content: center;
+        position: relative;
+        padding: 0;
+        font-size: 16px;
+        line-height: 1.2;
+        color: #c9ab81;
+        cursor: pointer;
+    }
+}
+@media (max-width: 600px)  {
+    .menu-category-content.menu-grid {
+        grid-template-columns: 1fr;
+    }
+    .menu-item-image img {
+        max-height: 300px;
+        width: 100%;
+    }
+    .menu-item-content {
+        padding: 1.5rem 0;
+    }
+    .menu-item-title {
+        font-size: 1rem;
+    }
+    .swiper-container {max-height: 80vw;}
+    .gallery img {max-height: 80vw;}
+}
+
+.hidden-category {
+    display: none;
+}
