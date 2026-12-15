@@ -43,6 +43,10 @@
       if(selected && narrow.matches) container.prepend(selected);
       if(narrow.matches) container.scrollLeft=0;
     }
+    if (fromLink && selected && narrow.matches) {
+      const item=selected.getBoundingClientRect(), rail=container.getBoundingClientRect();
+      if(item.left<rail.left || item.right>rail.right) container.scrollLeft+=item.left-rail.left-(rail.width-item.width)/2;
+    }
     const section=id ? document.getElementById(id) : null;
     if(section){
       section.querySelectorAll('.swiper-container').forEach(el=>el.swiper?.update());
@@ -55,12 +59,25 @@
     if(location.hash!==a.hash) history.pushState(null,'',a.hash);
     show(true);
   }));
+  // Mantener el sitio de la barra y el título visible al entrar por un enlace.
+  const box=container.closest('.hero-grid-section');
+  const slot=document.createElement('div');
+  box.before(slot);
+  slot.append(box);
+  const mobileBar=matchMedia('(max-width:767px)');
   function sticky(){
-    const box=document.querySelector('.hero-grid-section');
-    if(box) box.classList.toggle('is-scrolled',innerWidth<768 && window.scrollY>box.offsetTop);
+    box.classList.toggle('is-scrolled', mobileBar.matches && slot.getBoundingClientRect().top<=0);
   }
+  function measure(){
+    const height=mobileBar.matches ? Math.ceil(box.getBoundingClientRect().height) : 0;
+    slot.style.height=height ? height+'px' : '';
+    for (const card of cards) card.style.scrollMarginTop=height+'px';
+    sticky();
+  }
+  measure();
+  if(window.ResizeObserver) new ResizeObserver(measure).observe(box);
   addEventListener('scroll',sticky,{passive:true});
-  addEventListener('resize',sticky);
+  addEventListener('resize',measure);
   narrow.addEventListener('change',()=>show(false,true));
   addEventListener('hashchange',()=>show(true));
   addEventListener('pageshow',()=>show());
