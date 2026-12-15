@@ -3,8 +3,8 @@
 @media(prefers-reduced-motion:no-preference) {
  .home .tc-portada>img {animation:acercar-barra 4.9s cubic-bezier(.2,.48,.42,1) both;transform-origin:49% 46%}
 }
-body a.tc-wa {position:fixed; display:grid;place-items:center;right:max(15px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom)); width:52px;height:52px;z-index:9998;border-radius:50%;background:#116547;color:#fff;box-shadow:0 3px 14px #0006;border:1px solid #ffffff73;box-sizing:border-box}
-body a.tc-wa:hover,body a.tc-wa:focus-visible {background:#0b7953;color:white}
+body a.tc-wa {position:fixed; display:grid;place-items:center;right:max(15px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom)); width:52px;height:52px;z-index:9998;border-radius:50%;background:#a84f38;color:#fff;box-shadow:0 3px 14px #0006;border:1px solid #f3bb9a;box-sizing:border-box}
+body a.tc-wa:hover,body a.tc-wa:focus-visible {background:#843c2c;color:white}
 .tc-wa svg{display:block;width:31px;height:31px;pointer-events:none}
 body #eltdf-back-to-top {bottom:calc(82px + env(safe-area-inset-bottom));right:16px}
 body :is(.tc-wa,.tc-link,.tc-play,.tc-ver,.tc-platos a,.tc-close):focus-visible{outline:2px solid #f4d0b1;outline-offset:3px}
@@ -75,3 +75,6 @@ body .menu-item-description p{color:#d8cbc6}
  .home .tc-platos article{scroll-margin-top:78px}
 }
 body .menu-item:has(.tc-ver) {scroll-margin-top:90px}
+
+body a.tc-wa,body a.tc-wa:visited{color:#fff4ea;background:#a84f38}
+body a.tc-wa:hover,body a.tc-wa:focus-visible{color:white;background:#813f2e}
