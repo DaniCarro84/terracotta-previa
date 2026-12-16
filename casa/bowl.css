@@ -22,3 +22,39 @@
 @media(max-height:520px){#huebowl .tray{position:static}}
 .illustration{font-size:.87em;color:var(--d)}#huebowl .pavo{--place:translate(-29%,0) scale(.93)}#huebowl .paleta{--place:translate(1%,20%) rotate(9deg) scale(.54)}#huebowl .pan{--place:translate(3%,-8%) rotate(-12deg) scale(.82)}#huebowl .plate .piece img{filter:saturate(.98)}#huebowl .plate .plancha{--place:translate(15%,-12%) rotate(-20deg) scale(.86)}#huebowl .plancha .clara{border-radius:68% 32% 57% 43% / 59% 46% 54% 41%;background:radial-gradient(ellipse at 40% 43%,#fffef3 28%,#fdf9e6 52%,#efd2a4 83%);box-shadow:inset 2px 2px 11px #e4bb77,inset -2px -3px 4px #b97933,1px 3px 7px #271a10aa}#huebowl .plate .coc{--place:translate(20%,9%) rotate(54deg) scale(1.02)}#huebowl .aguacate{--place:translate(4%,-7%) scale(.97)}#huebowl .baja{--place:translate(25%,8%) scale(1.32)}
 #huebowl .plate{overflow:clip}#huebowl .choices{min-width:0}#huebowl .plate .pan{--place:translate(1%,-11%) rotate(-12deg) scale(.8)}
+/* Mantener el cuenco centrado entre el pan y las salseras. */
+#huebowl{overflow:visible}
+#huebowl .mix{grid-template-columns:52fr 44fr;gap:4%}
+#huebowl .tray{min-width:0;overflow:clip;align-self:start;padding:16px 0 20px}
+#huebowl .plate{overflow:visible;width:min(55%,49svh,432px);margin:0 auto;left:-4%;filter:drop-shadow(0 13px 15px #000b)}
+#huebowl .plate .piece{--place:translate(var(--dx),var(--dy)) rotate(var(--angle,0deg)) scale(var(--size,1));transform-origin:var(--x) var(--y);filter:drop-shadow(0 4px 4px #150a0470);animation-name:placeBowl}
+@keyframes placeBowl{from{opacity:0;transform:translate(var(--dx),calc(var(--dy) - 6%)) rotate(var(--angle,0deg)) scale(var(--size,1))}to{opacity:1;transform:var(--place)}}
+#huebowl .plate .pan{--x:26%;--y:72%;--dx:96%;--dy:-23%;--angle:-11deg;--size:.78;z-index:4}
+#huebowl .plate .mayo{--x:15.1%;--y:33.4%;--dx:-32%;--dy:-10.4%;--size:1.04}
+#huebowl .plate .tartara{--x:31%;--y:20%;--dx:-48%;--dy:30%;--size:1.04}
+#huebowl .plate .tomate{--x:29.8%;--y:48%;--dx:-46.8%;--dy:29%;--size:1.04}
+#huebowl .plate .rev{--x:69%;--y:48%;--dx:-2%;--dy:-6%;--size:.98}
+#huebowl .plate .coc{--x:47%;--y:31%;--dx:18%;--dy:8%;--angle:54deg;--size:1}
+#huebowl .plate .salmon{--x:41%;--y:39%;--dx:-8%;--dy:-2%;--size:1.18}
+#huebowl .plate .aguacate{--x:53%;--y:71%;--dx:-6%;--dy:-5%;--size:1.08;--angle:-7deg}
+#huebowl .plate .pavo{--x:64%;--y:53%;--dx:-31%;--dy:-4%;--size:1.13}
+#huebowl .plate .paleta{--x:50%;--y:50%;--dx:0%;--dy:14%;--size:.69;--angle:10deg}
+#huebowl .plate .baja{--x:40%;--y:36%;--dx:23%;--dy:3%;--size:1.42}
+#huebowl .plate .plancha{--x:50%;--y:52%;--dx:15%;--dy:-12%;--angle:-20deg;--size:.88}
+#huebowl[data-base="0"] .plate .rev{--dx:-19%;--dy:2%;--size:1.29}
+#huebowl[data-base="0"] .plate .coc{--dx:3%;--dy:19%;--size:1.27}
+#huebowl[data-base="0"] .plate .plancha{--dx:0%;--dy:-2%;--size:1.29}
+#huebowl[data-base="0"] .plate .baja{--dx:10%;--dy:14%;--size:1.95}
+#huebowl[data-duo] .plate .pavo{--dx:-34%;--dy:4%;--size:.88}
+#huebowl[data-duo] .plate .salmon{--dx:-8%;--dy:-9%;--size:1.02}
+#huebowl[data-denso] .plate .aguacate{--dx:9%;--dy:-4%;--size:.85;--angle:23deg}
+#huebowl[data-denso] .plate .paleta{--dx:-11%;--dy:20%;--size:.47;--angle:12deg}
+#huebowl[data-denso] .plate .rev{--dx:-4%;--dy:-9%;--size:.83}
+#huebowl[data-denso] .plate .pavo{--dx:-34%;--dy:-2%;--size:.8}
+#huebowl[data-denso] .plate .salmon{--dx:-5%;--dy:-9%;--size:.99}
+#huebowl .bill{padding:0 6px}
+#huebowl #combo{margin:19px auto 0}
+#huebowl .choices .row button{font-size:20px}
+@media(max-width:740px){#huebowl .plate{width:min(55%,30svh,270px)}#huebowl .tray{top:calc(var(--head) - 1px);padding:10px 0;background:var(--base)}#huebowl #combo{font-size:16px;line-height:1.14;margin:12px auto 0;min-height:0}#huebowl .bill{font-size:15px;gap:10px}#huebowl .choices .row button{font-size:18px}#huebowl .choices button{scroll-margin-block:calc(var(--head) + 35svh + 96px) 75px}#huebowl .choices .row{padding-right:34px}}
+@media(max-height:520px){#huebowl .tray{position:static}}
+@media(prefers-reduced-motion:reduce){#huebowl .plate .piece{animation:none}}

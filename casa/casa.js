@@ -18,9 +18,9 @@ let ids=['desayunos','para-picar','comidas','postres'];
 function tab(){
  if(!$('.tabs'))return;
  const t=now(),clock=new URLSearchParams(location.search).get('hora')||t.hour+':'+t.minute;
- let i=clock>'16:00'&&[5,6].includes(new Date().getUTCDay())&&clock>='18:00'&&clock<'22:00'?1:clock<'08:00'||clock>'16:00'||clock<='12:00'?0:clock<='13:30'?1:clock<='15:30'?2:3;
+ let i=[5,6].includes(new Date(today()+'T12:00Z').getUTCDay())&&clock>='18:00'&&clock<'22:00'?1:clock<'08:00'||clock>='16:00'||clock<'12:00'?0:clock<='13:30'?1:clock<='15:30'?2:3;
  let hash=location.hash.slice(1).replace(/^category-(.*)-section$/,'$1');
- let chosen=document.getElementById(hash)?.closest('.menuSection')?.id||ids[i];
+ let chosen=hash==='vermu'?'para-picar':document.getElementById(hash)?.closest('.menuSection')?.id||ids[i];
  all('.menuSection').forEach(section=>section.hidden=section.id!==chosen);
  all('.tabs a').forEach(a=>a.hash==='#'+chosen?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
  if(hash)requestAnimationFrame(()=>{(document.getElementById(hash)||document.getElementById(chosen)).scrollIntoView({block:'start'})});
@@ -75,7 +75,7 @@ document.addEventListener('click',e=>{
  const d=el.dataset;
  if(d.action){e.preventDefault();request(d.action)}
  else if(d.img)show(el.querySelector('img').alt,'<img class="big" alt="" src="'+home+'media/'+d.img+'">');
- else if(el.href){let url=new URL(el.href);mark(el.classList.contains('fuente')?'resena':url.hostname==='wa.me'?'whatsapp':url.protocol==='tel:'?'llamada':url.pathname.includes('/maps/')?'indicaciones':url.hostname==='glovoapp.com'?'reparto':url.pathname.includes('/carta/')?'carta':'navegacion',document.body.className)}
+ else if(el.href){let url=new URL(el.href);mark(el.classList.contains('reserva-tortilla')?'reserva_tortilla':el.classList.contains('fuente')?'resena':url.hostname==='wa.me'?'whatsapp':url.protocol==='tel:'?'llamada':url.pathname.includes('/maps/')?'indicaciones':url.hostname==='glovoapp.com'?'reparto':url.pathname.includes('/carta/')?'carta':'navegacion',document.body.className)}
 });
 const quiet=matchMedia('(prefers-reduced-motion: reduce)'),observer='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{
  let v=e.target;if(e.intersectionRatio<.52){v.pause();return}

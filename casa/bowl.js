@@ -10,6 +10,10 @@
   layers.forEach(el=>el.hidden=!selected.has(el.dataset.layer));
   get('#combo').textContent='Huevos '+names.shift()+(names.length?' con '+new Intl.ListFormat('es').format(names):'');
   get('#solo').textContent=fmt(total+380);get('#des').textContent=fmt(total+530);
+  const baseCount=['salmon','pavo','aguacate','paleta'].filter(k=>selected.has(k)).length;
+  root.dataset.base=baseCount;
+  root.toggleAttribute('data-duo',selected.has('salmon')&&selected.has('pavo'));
+  root.toggleAttribute('data-denso',selected.has('aguacate')&&selected.has('paleta'));
   root.dataset.montaje=String(names.length);if(action)(window.dataLayer??=[]).push({event:'terra_accion',accion:action,zona:key});
  }
  for(const b of picks)b.onclick=()=>{let k=b.dataset.food;if(eggs.includes(k)){eggs.forEach(x=>selected.delete(x));selected.add(k)}else if(selected.has(k))selected.delete(k);else selected.add(k);draw('ingrediente',k)};
