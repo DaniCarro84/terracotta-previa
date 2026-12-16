@@ -51,7 +51,7 @@ all('[data-turn]').forEach(section=>{
  let index=0,stopped=motion.matches,hover=false,inView=!('IntersectionObserver' in window),id,origin;
  function display(i){
   index=(i+frames.length)%frames.length;
-  frames.forEach((f,j)=>{f.classList.toggle('on',j===index);f.inert=j!==index;dots[j].setAttribute('aria-pressed',j===index)});
+  frames.forEach((f,j)=>{f.classList.toggle('on',j===index);f.inert=j!==index;dots[j]?.setAttribute('aria-pressed',j===index)});
  }
  function schedule(){
   clearInterval(id);pause.setAttribute('aria-label',stopped?'Reanudar rotación':'Pausar rotación');pause.classList.toggle('stopped',stopped);
@@ -64,33 +64,12 @@ all('[data-turn]').forEach(section=>{
  section.addEventListener('focusin',e=>{if(e.target.matches('a')){stopped=true;schedule()}});
  section.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&section.matches('.opiniones')){hover=true;schedule()}});
  section.addEventListener('pointerleave',()=>{hover=false;schedule()});
- section.addEventListener('touchstart',e=>{origin=e.touches[0]},{passive:true});
- section.addEventListener('touchend',e=>{if(!origin)return;const d=e.changedTouches[0].clientX-origin.clientX;
+ if(dots.length)section.addEventListener('touchstart',e=>{origin=e.touches[0]},{passive:true});
+ if(dots.length)section.addEventListener('touchend',e=>{if(!origin)return;const d=e.changedTouches[0].clientX-origin.clientX;
  if(Math.abs(d)>65&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-origin.clientY)*1.6)select(index+(d<0?1:-1));origin=null},{passive:true});
  if('IntersectionObserver' in window)new IntersectionObserver(items=>{inView=items[0].isIntersecting;schedule()}).observe(section);
  document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',()=>{stopped=motion.matches;schedule()});
 });
-if($('#huebowl')){
- const picks=all('[data-food]'),extras=picks.slice(2).map(b=>b.dataset.food);
- let selected=new Set(['rev']);
- function draw(){
-  picks.forEach(b=>b.setAttribute('aria-pressed',selected.has(b.dataset.food)));
-  all('[data-layer]').forEach(f=>f.hidden=!selected.has(f.dataset.layer));
-  const names=picks.filter(b=>selected.has(b.dataset.food)).map(b=>b.textContent.toLowerCase());
-  $('#combo').textContent='Huevos '+names.shift()+(names.length?' con '+new Intl.ListFormat('es').format(names):'');
- }
- picks.forEach(b=>b.onclick=()=>{
-  const k=b.dataset.food;
-  if(['rev','coc'].includes(k)){selected.delete('rev');selected.delete('coc');selected.add(k)}
-  else if(selected.has(k))selected.delete(k);else selected.add(k);
-  draw();mark('ingrediente',k)
- });
- $('#reset').onclick=()=>{selected=new Set(['rev']);draw()};
- let turn=-1;
- $('#sorpresa').onclick=()=>{const ideas=[['rev','aguacate','salmon','pan'],['coc','salmon','tartara'],['rev','aguacate','pan','tomate'],['coc','aguacate','salmon','mayo','pan']];turn=(turn+1)%ideas.length;selected=new Set(ideas[turn]);draw();mark('combinacion','huebowl')};
- draw();
-}
-
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button');if(!el)return;
  const d=el.dataset;
