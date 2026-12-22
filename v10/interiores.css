@@ -1,0 +1,14 @@
+:root{--accent:#f4ad80}
+body{background:#1d1a18}
+header{background:#251f1c}
+main h1,main h2,main h3{font-family:Terracotta,serif;font-weight:400;letter-spacing:-.035em}
+main h1 em,main h2 em{color:#f4ad80}
+.menuSection .dish{border-color:#9c746257}
+.menuSection .price{font-weight:650;color:#ffbe97}
+.menuSection .offer{background:#38271e;color:#ffe9d5}
+.seed-heading{margin-top:1.4rem}
+.menuSection #plato-4{margin-top:.6rem}
+.tabs a,.navlink,.line,.outline,.cta,button.play,button.zoom{min-height:44px}
+:focus-visible{outline:3px solid #f5ac74;outline-offset:3px}
+
+.menuSection,.dish{scroll-margin-top:100px}

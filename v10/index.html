@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#251913"><title>Terracotta · Valladolid</title><link rel="icon" href="media/icono.png"><link rel="stylesheet" href="v10.css"><script src="franjas.js"></script><script src="horario.js"></script><script>
+const vista = Terracotta.estado();
+document.documentElement.dataset.franja = vista.franja;
+const fotoPrioritaria = document.createElement('link');
+fotoPrioritaria.rel = 'preload';
+fotoPrioritaria.as = 'image';
+fotoPrioritaria.href = Franjas.franjas[vista.franja].fondo.replace('.webp',matchMedia('(max-width: 600px)').matches ? '-movil.webp' : '.webp');
+fotoPrioritaria.fetchPriority = 'high';
+document.head.append(fotoPrioritaria);
+</script><script defer src="portada.js"></script></head>
+<body><a class="skip" href="#ahora">Saltar al contenido</a>
+<main>
+<section class="hero" aria-labelledby="titular">
+  <img class="hero-photo" alt="" fetchpriority="high">
+  <div class="hero-head"><a href="./" aria-label="Terracotta, inicio"><img src="media/marca.png" alt="Terracotta" width="160" height="48"></a><span>VISTA PREVIA</span></div>
+  <div class="hero-copy"><p class="eyebrow">Teresa Gil, 25 · Valladolid</p><h1 id="titular"><span>¿Quedamos en</span><em><img src="media/firma.svg" alt="terracotta">?</em></h1><p id="entrada"></p><p class="status" id="estado" aria-live="polite"></p><div class="actions"><a class="btn" id="hero-action" href="#ahora">Ver lo de ahora</a><a class="btn ghost" href="#ubicacion">Cómo llegar</a></div></div>
+  <noscript><p class="status">Consulta el horario más abajo.</p></noscript>
+</section>
+<section class="band now" id="ahora"></section>
+<section class="band huebowl" id="bowl"><div class="band-layout"><img src="media/huebowl.webp" alt="Huebowl de Terracotta" loading="lazy"><div class="band-copy"><h2>Tu Huebowl</h2><p>Elige los huevos y añade lo que te apetezca. Para desayunar o comer.</p><div class="actions"><a class="btn" href="desayunos/#huebowl">Montar mi Huebowl</a><strong>Desde 3,80 €</strong></div></div></div><div class="breakfast-quotes" data-resenas="huebowl"></div></section>
+<section class="band tortilla" id="tortilla"><div class="band-layout"><img src="media/tortilla.webp" alt="Tortilla de Terracotta y su pincho" loading="lazy"><div class="band-copy"><h2>Tortilla de una en una</h2><p>Con cebolla caramelizada. Pincho <strong>2,80 €</strong> · Entera por encargo <strong>19,00 €</strong>.</p><details class="booking"><summary class="btn">Reservar tortilla</summary><form id="reserva"><label>Qué quieres<select name="tipo"><option value="pincho">Pinchos</option><option value="entera">Tortilla entera</option></select></label><label>Cantidad<input name="cantidad" type="number" min="1" value="1" required></label><label>Día<select name="dia" required></select></label><label>Hora<select name="hora" required></select></label><button class="btn">Abrir WhatsApp</button></form></details><p class="confirmation">Te confirmamos por WhatsApp</p></div></div><div data-resenas="tortilla"></div></section>
+<section class="band manana" id="despues" hidden><div class="band-copy"><h2>Para el próximo día</h2><p id="proximo"></p><div class="actions"><a class="btn ghost" href="desayunos/#huebowl">Montar tu Huebowl</a><button class="btn" id="noche-tortilla">Reservar tortilla</button></div><div id="reserva-noche"></div><p>Te confirmamos por WhatsApp</p></div></section>
+<section class="band sala" id="sala"><div class="band-layout"><img src="media/grupo.webp" alt="Sala Terracotta con las mesas preparadas" loading="lazy"><div class="band-copy"><h2>Sala Terracotta</h2><p>En la planta de abajo, desde 15 personas. Para reuniones, talleres, cumpleaños o un desayuno en grupo.</p><div class="actions"><a class="btn" href="eventos/">Conocer la sala</a><a class="btn ghost" id="consulta" href="eventos/">Consultar fecha</a></div></div></div><div data-resenas="sala"></div></section>
+<section class="band location" id="ubicacion"><h2>Dónde y cuándo</h2><p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Terracotta%20Teresa%20Gil%2025%20Valladolid">Teresa Gil, 25 · Valladolid ↗</a></p><p id="horarios">Lunes a jueves 8:45–16:00 · Viernes 8:45–16:00 y 18:00–22:00<br>Sábado 10:00–16:00 y 18:00–22:00 · Domingo cerrado</p><p id="navidad" hidden></p></section>
+</main><footer><label>VISTA PREVIA <select id="selector"><option value="">Hora real</option><option value="desayuno">Desayuno</option><option value="picoteo">Picoteo</option><option value="comida">Comida</option><option value="tarde">Tarde</option></select></label><a href="politicadeprivacidad/">Privacidad</a></footer>
+<nav class="dock" aria-label="Accesos rápidos"><a href="carta/">Carta</a><a id="reservar-mesa" href="tel:+34649894751">Reservar</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Terracotta%20Teresa%20Gil%2025%20Valladolid">Cómo llegar</a></nav></body></html>
