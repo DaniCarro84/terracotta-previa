@@ -1,16 +1,14 @@
-﻿(()=>{
+(()=>{
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],box=$('#box'),view=$('#view'),home=$('.brand').href;
 const mark=(accion,zona)=>{(window.dataLayer??=[]).push({event:'terra_accion',accion,zona})};
 const now=()=>Object.fromEntries(new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
 const today=()=>{let {year,month,day}=now();return [year,month,day].join('-')};
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const toggle=on=>{$('#nav').classList.toggle('open',on);$('#burger').setAttribute('aria-expanded',on)};
-$('#burger').onclick=()=>toggle(!$('#nav').classList.contains('open'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){toggle(false);$('#burger').focus()}});
 $('.close').onclick=()=>box.close();
 function show(title,html){
- toggle(false);view.innerHTML='<h2 id="boxHead" tabindex="-1">'+esc(title)+'</h2>'+html;
+ if ($('#burger').getAttribute('aria-expanded') === 'true') $('#burger').click();
+ view.innerHTML='<h2 id="boxHead" tabindex="-1">'+esc(title)+'</h2>'+html;
  if(!box.open)box.showModal();
  box.scrollTop=0;$('#boxHead').focus({preventScroll:true});
 }
