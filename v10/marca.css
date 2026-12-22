@@ -1,0 +1,8 @@
+/* Identidad Terracotta. Valores de origen y mezclas de interfaz. */
+:root, svg {
+  --carbon: #1D1A18;
+  --terracota: #A65945;
+  --crudo: #F1E2DA;
+  --panel: color-mix(in srgb, var(--carbon) 92%, var(--crudo));
+  --linea: color-mix(in srgb, var(--carbon) 65%, var(--crudo));
+}
