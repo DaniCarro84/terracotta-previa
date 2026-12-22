@@ -1,10 +1,10 @@
 .builder { background:#1D1A18; color:#F1E2DA; margin:0; }
 .builder-head { display:flex; align-items:center; justify-content:space-between; padding:12px max(16px,5vw); border-bottom:1px solid #554b45; }
 .builder-head a { color:#F1E2DA; }
-#huebowl, #ticket { --paper:var(--crudo); --coal:var(--carbon); --clay:var(--terracota); --edge:var(--linea); --panel-montador:color-mix(in srgb,var(--carbon) 92%,var(--crudo)); box-sizing:border-box; color:var(--paper); }
+#huebowl, #ticket { --paper:var(--crudo); --coal:var(--carbon); --clay:var(--terracota); --edge:var(--linea); --panel-montador:color-mix(in srgb,var(--carbon) 92%,var(--crudo)); box-sizing:border-box; color:var(--paper); font-family:var(--sans); }
 #huebowl *, #ticket * { box-sizing:border-box; }
-#huebowl { max-width:1190px; margin:auto; padding:clamp(12px,3.8vw,48px); font-family:system-ui,sans-serif; }
-#huebowl .builder-title h1 { margin:0; font:500 clamp(41px,7vw,87px)/.99 Georgia,serif; letter-spacing:-.057em; }
+#huebowl { max-width:1190px; margin:auto; padding:clamp(12px,3.8vw,48px); }
+#huebowl .builder-title h1 { margin:0; font:400 clamp(41px,7vw,87px)/.99 var(--serif); letter-spacing:-.057em; }
 #huebowl .builder-title em { color:var(--clay); }
 #huebowl .builder-title p { margin:10px 0 20px; font-size:.94rem; }
 #huebowl .builder-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:start; gap:clamp(12px,3vw,32px); }
@@ -17,18 +17,18 @@
 #huebowl #total { font-size:1.55rem; font-variant-numeric:tabular-nums; line-height:1.1; }
 #huebowl button, #ticket button { color:inherit; font:inherit; cursor:pointer; }
 #huebowl .btn, #ticket .btn { border:1px solid var(--clay); border-radius:5px; background:var(--clay); color:var(--paper); padding:10px 16px; font-weight:700; min-height:44px; }
-#huebowl .choices h3 { margin:0 0 8px; font:500 1.48rem/1.05 Georgia,serif; }
+#huebowl .choices h3 { margin:0 0 8px; font:400 1.48rem/1.05 var(--serif); }
 #huebowl .pick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-bottom:15px; }
 #huebowl .pick button { display:flex; align-items:center; justify-content:space-between; text-align:left; gap:5px; min-height:44px; padding:5px 8px; background:var(--panel-montador); border:1px solid var(--edge); border-radius:5px; font-size:.8rem; }
 #huebowl .pick button[aria-pressed=true] { background:var(--clay); border-color:var(--paper); }
-#huebowl .pick small { flex-shrink:0; font-size:.68rem; }
+#huebowl .pick small { flex-shrink:0; font-size:.68rem; white-space:nowrap; }
 #huebowl :focus-visible, #ticket :focus-visible { outline:2px solid var(--paper); outline-offset:2px; }
 #huebowl #desayuno-extra:not([hidden]) { display:flex; align-items:center; min-height:44px; gap:7px; font-size:.82rem; }
 #huebowl input { accent-color:var(--clay); }
 #ticket { border:1px solid var(--edge); border-radius:8px; background:var(--coal); width:min(440px,calc(100% - 32px)); padding:20px; }
 #ticket::backdrop { background:color-mix(in srgb,var(--carbon) 79%,transparent); }
 #ticket form { text-align:right; }
-#ticket h2 { font:500 2rem Georgia,serif; margin:5px 0; }
+#ticket h2 { font:400 2rem var(--serif); margin:5px 0; }
 #ticket #importe { font-size:1.5rem; }
 @media (max-width:730px) {
   #huebowl .builder-grid {grid-template-columns:1fr;gap:12px}
